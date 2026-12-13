@@ -1,4 +1,4 @@
-import window
+from . import window
 
 def main() -> None:
     window.Window()

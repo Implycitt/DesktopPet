@@ -4,7 +4,7 @@ import tkinter as tk
 from win32api import GetMonitorInfo, MonitorFromPoint 
 from tktooltip import ToolTip
 
-import pets
+import desktoppet.pets as pets
 
 class Window(tk.Tk):
 
