@@ -1,11 +1,10 @@
-import random, pyautogui
+import random
 
 import tkinter as tk
-from PIL import ImageTk, Image
 from win32api import GetMonitorInfo, MonitorFromPoint 
 from tktooltip import ToolTip
 
-from src import pets
+import pets
 
 class Window(tk.Tk):
 
@@ -33,7 +32,7 @@ class Window(tk.Tk):
         self.wm_attributes('-transparentcolor', 'black')
         self.label.pack()
 
-        self.after(1, self.update, self.iFrame, self.pet.state, self.eventNumber, self.pet.xPos)
+        self.after(1, self.update_frame, self.iFrame, self.pet.state, self.eventNumber, self.pet.xPos)
 
         self.mainloop()    
 
@@ -57,9 +56,9 @@ class Window(tk.Tk):
         elif self.eventNumber in self.pet.walkRight:
             self.pet.setState(5) 
 
-        self.after(time, self.update, self.iFrame, self.pet.state, self.eventNumber, self.pet.xPos)
+        self.after(time, self.update_frame, self.iFrame, self.pet.state, self.eventNumber, self.pet.xPos)
 
-    def update(self, iFrame, state, eventNumber, x):
+    def update_frame(self, iFrame, state, eventNumber, x):
 
         self.frame = self.pet.animations[self.pet.state][self.iFrame]
         a = 0

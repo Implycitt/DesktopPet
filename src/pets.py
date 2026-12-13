@@ -12,8 +12,8 @@ class Pets():
     walkRight = [16, 17, 18]
 
     def __init__(self):
-        self.dirName = 'jackie'
-        self.name = "Jackie"
+        self.dirName = 'cat'
+        self.name = "kitty"
         self.types = [file for file in os.listdir(self.dir)]
 
         self.animation = []
